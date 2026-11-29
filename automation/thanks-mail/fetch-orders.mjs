@@ -57,7 +57,8 @@ const TIME_NONE = /(?:時間|配送|配達)?指定\s*(?:な[しい]|無し)|時�
 const OPTION_WORD = /ナンバー|タペストリー|バナー|パネル|birth|バースデ|ハーフ|1\s*\/\s*[2２]/i;
 const OPTION_NONE = /(?:無料オプション|オプション|ナンバー)\s*(?:は)?\s*(?:不要|無し|なし|いらない)|^①\s*(?:不要|なし|無し)/m;
 const DIGIT = /[1-3１-３]/;
-const USAGE_DATE = /(?:利用|使用|撮影|使う|お祝い|誕生日|パーティ)(?:予定|希望)?日|\d{1,2}\s*[日/／]\s*\d{0,2}\s*日?\s*(?:\([^)]*\)|（[^）]*）|[㈪-㈰])?\s*(?:に|の|から)?[^\n]{0,6}(?:利用|使用|撮影|使う|お祝い|使います)/;
+const DATE_IN_TEXT = /(?:\d{4}年)?\d{1,2}\s*(?:月|\/|／)\s*\d{1,2}\s*日?(?![\d\s]*(?:タペ|ハーフ|half|バースデ))(?:\s*(?:\([^)]*\)|（[^）]*）|[㈪-㈰]))?|(?<![\d/／月泊])\d{1,2}日(?:\s*(?:\([^)]*\)|（[^）]*）))?/gi;
+const USAGE_DATE =/(?:利用|使用|撮影|使う|お祝い|誕生日|パーティ)(?:予定|希望)?日|\d{1,2}\s*[日/／]\s*\d{0,2}\s*日?\s*(?:\([^)]*\)|（[^）]*）|[㈪-㈰])?\s*(?:に|の|から)?[^\n]{0,6}(?:利用|使用|撮影|使う|お祝い|使います)/;
 
 function analyze(order) {
   const items = (order.deliveries || []).flatMap((d) => d.items || []);
@@ -85,6 +86,8 @@ function analyze(order) {
   // 「〇日に利用」「利用日〇/〇」「〇日から撮影」など、利用日の記載
   // → 前日着の希望かどうかを必ず確認する
   const usageDateMatch = remarks.match(USAGE_DATE);
+  // 備考に書かれた日付（到着日・返却日の復唱に使う）
+  const datesInRemarks = [...remarks.matchAll(DATE_IN_TEXT)].map((m) => m[0].trim());
 
   const tx = order.transactions?.[0];
   const unpaidConvenience = tx?.type === 'convenience_store_payment' && !tx.paid_at;
@@ -122,6 +125,7 @@ function analyze(order) {
       number_without_digit: numberWithoutDigit,
       panel_missing: panelMissing,
       usage_date_mention: usageDateMatch ? usageDateMatch[0] : null,
+      dates_in_remarks: datesInRemarks,
       needs_confirmation: needs,
       date_from_remarks: /その他の日程|事前に/.test(setItem?.variation_name || ''),
     },
