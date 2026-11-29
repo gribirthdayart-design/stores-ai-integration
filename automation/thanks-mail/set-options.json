@@ -1,0 +1,27 @@
+{
+  "_note": "セットごとの無料オプション。過去の注文備考から推定したもの（confirmed=false）は、内容を確認して confirmed を true にしてください。未登録のセットは確認メールで「無料オプション」を一般的な聞き方で尋ねます。",
+  "types": {
+    "number_tapestry": {
+      "label": "ナンバー／タペストリー型",
+      "ask_block": "無料オプションの指定（いずれか一つ）\n真鍮風ナンバーの番号（１～３）\nタペストリー（half birthday）"
+    },
+    "panel_wood": {
+      "label": "パネル型",
+      "ask_block": "パネルの種類（HAPPY BIRTHDAY／HALF BIRTHDAY）\nウッドナンバーの番号（１～３）※必要な方のみ"
+    }
+  },
+  "sets": {
+    "69df9c5301165d6a7b937976": { "name": "ペアモーメント", "type": "number_tapestry", "confirmed": false },
+    "69e18058941bd6006a883224": { "name": "シルフブレッシング", "type": "number_tapestry", "confirmed": false },
+    "66c8a228225fde1af2eb02ec": { "name": "グリーン系", "type": "number_tapestry", "confirmed": false },
+    "67fa8a35ae8e9e9dda5c7eff": { "name": "オレンジ系", "type": "number_tapestry", "confirmed": false },
+    "683d2e4226a25c58b13a7ea3": { "name": "カラフルパレード", "type": "number_tapestry", "confirmed": false },
+    "683d2eb10c846b35aab52c63": { "name": "カラフルパレードクーファンセット", "type": "number_tapestry", "confirmed": false },
+    "67fa6d278ab3cb1120eb4b99": { "name": "ボタニカルミルクバス", "type": "number_tapestry", "confirmed": false },
+    "6aed2d7dd9f49ba7b4827de4": { "name": "モーブショコラ", "type": "number_tapestry", "confirmed": false },
+    "6974e2f7fc5660e720cd8521": { "name": "シトラスハーモニー", "type": "panel_wood", "confirmed": false },
+    "69114d96d2ff8f21577085e3": { "name": "うねうねパネル付き", "type": "panel_wood", "confirmed": false },
+    "6930e6e1b294533c58001450": { "name": "モカクラッシック", "type": "panel_wood", "confirmed": false },
+    "67ef371ad95230b56b7b43c4": { "name": "ハニーブルー", "type": "panel_wood", "confirmed": false }
+  }
+}
