@@ -57,7 +57,15 @@ const TIME_NONE = /(?:時間|配送|配達)?指定\s*(?:な[しい]|無し)|時�
 const OPTION_WORD = /ナンバー|タペストリー|バナー|パネル|birth|バースデ|ハーフ|1\s*\/\s*[2２]/i;
 const OPTION_NONE = /(?:無料オプション|オプション|ナンバー)\s*(?:は)?\s*(?:不要|無し|なし|いらない)|^①\s*(?:不要|なし|無し)/m;
 const DIGIT = /[1-3１-３]/;
-const DATE_IN_TEXT = /(?:\d{4}年)?\d{1,2}\s*(?:月|\/|／)\s*\d{1,2}\s*日?(?![\d\s]*(?:タペ|ハーフ|half|バースデ))(?:\s*(?:\([^)]*\)|（[^）]*）|[㈪-㈰]))?|(?<![\d/／月泊])\d{1,2}日(?:\s*(?:\([^)]*\)|（[^）]*）))?/gi;
+// 有料オプション（セットの商品ページで「★〜追加」として購入するもの）
+const PAID_OPTIONS = [
+  { name: 'ラタンチェア', price: 3800, remarks: /チェア/, ordered: /チェア/ },
+  { name: 'バンボ', price: null, remarks: /バンボ/, ordered: /バンボ/ },
+  { name: 'クーファン', price: null, remarks: /クーファン/, ordered: /クーファン/ },
+  { name: 'テーブルクロス', price: 700, remarks: /テーブルクロス/, ordered: /テーブルクロス/ },
+  { name: '床敷クロス', price: 700, remarks: /床(?:敷|用)/, ordered: /床/ },
+];
+const DATE_IN_TEXT =/(?:\d{4}年)?\d{1,2}\s*(?:月|\/|／)\s*\d{1,2}\s*日?(?![\d\s]*(?:タペ|ハーフ|half|バースデ))(?:\s*(?:\([^)]*\)|（[^）]*）|[㈪-㈰]))?|(?<![\d/／月泊])\d{1,2}日(?:\s*(?:\([^)]*\)|（[^）]*）))?/gi;
 const USAGE_DATE =/(?:利用|使用|撮影|使う|お祝い|誕生日|パーティ)(?:予定|希望)?日|\d{1,2}\s*[日/／]\s*\d{0,2}\s*日?\s*(?:\([^)]*\)|（[^）]*）|[㈪-㈰])?\s*(?:に|の|から)?[^\n]{0,6}(?:利用|使用|撮影|使う|お祝い|使います)/;
 
 function analyze(order) {
@@ -89,6 +97,13 @@ function analyze(order) {
   // 備考に書かれた日付（到着日・返却日の復唱に使う）
   const datesInRemarks = [...remarks.matchAll(DATE_IN_TEXT)].map((m) => m[0].trim());
 
+  // 備考で有料オプション（チェア・バンボ・クーファン・テーブルクロス・床敷クロス）を
+  // 希望しているのに、注文に含まれていないもの → 追加購入のお願いが必要
+  const addOnText = addOns.map((i) => `${i.name} ${i.variation_name}`).join(' ');
+  const paidOptionsNotOrdered = PAID_OPTIONS
+    .filter((p) => p.remarks.test(remarks) && !p.ordered.test(addOnText))
+    .map((p) => ({ name: p.name, price: p.price }));
+
   const tx = order.transactions?.[0];
   const unpaidConvenience = tx?.type === 'convenience_store_payment' && !tx.paid_at;
   const b = order.billing_address || {};
@@ -98,6 +113,7 @@ function analyze(order) {
   if (!timeSpecified) needs.push('time');
   if (!optionMentioned || numberWithoutDigit || panelMissing) needs.push('option');
   if (usageDateMatch) needs.push('arrival');
+  if (paidOptionsNotOrdered.length) needs.push('paid_option_purchase');
 
   return {
     number: order.number,
@@ -126,6 +142,7 @@ function analyze(order) {
       panel_missing: panelMissing,
       usage_date_mention: usageDateMatch ? usageDateMatch[0] : null,
       dates_in_remarks: datesInRemarks,
+      paid_options_not_ordered: paidOptionsNotOrdered,
       needs_confirmation: needs,
       date_from_remarks: /その他の日程|事前に/.test(setItem?.variation_name || ''),
     },
