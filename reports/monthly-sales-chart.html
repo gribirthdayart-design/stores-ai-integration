@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>月別売上：レンタルと撮影会</title>
+<style>
+.viz-root{--surface-1:#fff;--text-primary:#1f1f1f;--text-secondary:#6b6b6b;--grid:#e8e8e8;--s1:#257de0;--s2:#f47230;color-scheme:light}
+@media (prefers-color-scheme:dark){.viz-root{--surface-1:#191919;--text-primary:#efefef;--text-secondary:#9c9c9c;--grid:#2e2e2e;--s1:#338ced;--s2:#e76624;color-scheme:dark}}
+html,body{margin:0;background:var(--surface-1)}
+.viz-root{background:var(--surface-1);color:var(--text-primary);font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;padding:24px;max-width:1000px;margin:0 auto}
+h1{font-size:20px;margin:0 0 4px}.sub{color:var(--text-secondary);font-size:13px;margin:0 0 16px}
+.legend{display:flex;gap:20px;font-size:13px;margin-bottom:8px}.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:12px;height:12px;border-radius:3px;display:inline-block}
+svg{width:100%;height:auto;display:block}
+.axis text{fill:var(--text-secondary);font-size:11px}.grid line{stroke:var(--grid)}
+.lbl{fill:var(--text-primary);font-size:11px}
+#tip{position:fixed;pointer-events:none;background:var(--surface-1);color:var(--text-primary);border:1px solid var(--grid);border-radius:8px;padding:8px 10px;font-size:12px;box-shadow:0 4px 12px rgba(0,0,0,.15);display:none;line-height:1.6}
+.hit{fill:transparent;cursor:default}.hit:hover{fill:rgba(128,128,128,.08)}
+details{margin-top:16px;font-size:13px}table{border-collapse:collapse;margin-top:8px}td,th{padding:4px 12px;text-align:right;border-bottom:1px solid var(--grid)}th:first-child,td:first-child{text-align:left}
+.note{color:var(--text-secondary);font-size:12px;margin-top:12px;line-height:1.7}
+</style></head>
+<body><div class="viz-root">
+<h1>月別売上：レンタルと撮影会</h1>
+<p class="sub">STORES注文データ／予約日ベース・キャンセル除く・定価×数量（2025年4月〜2026年12月5日）</p>
+<div class="legend"><span><i class="sw" style="background:var(--s1)"></i>レンタル</span><span><i class="sw" style="background:var(--s2)"></i>撮影会</span></div>
+<svg id="c" viewBox="0 0 960 420" role="img" aria-label="月別売上の積み上げ棒グラフ"></svg>
+<div id="tip"></div>
+<details><summary>データ表を表示</summary><table id="t"><thead><tr><th>月</th><th>レンタル</th><th>撮影会</th><th>合計</th></tr></thead><tbody></tbody></table></details>
+<p class="note">※撮影会＝商品名に「撮影」「フォトセッション」「Photo」「Milk Bath in OSAKA」を含むもの。「ダブルプラン」(7・8月 各22,000円)・「追加代金」(6月 1,500円)はレンタル側に計上。<br>※2026年12月は5日までの途中集計。割引・クーポンは未反映。</p>
+</div>
+<script>
+const D=[["2025-04",51400,0],["2025-05",238550,91800],["2025-06",314800,48800],["2025-07",489610,96000],["2025-08",367230,0],["2025-09",602020,345000],["2025-10",363480,9000],["2025-11",444360,53000],["2025-12",428900,3000],["2026-01",538450,168000],["2026-02",308160,114000],["2026-03",341730,399400],["2026-04",521580,55950],["2026-05",459680,0],["2026-06",484550,312000],["2026-07",481070,193000],["2026-08",621650,58000],["2026-09",409230,14000],["2026-10",459170,0],["2026-11",508830,0],["2026-12",190930,0]];
+const W=960,H=420,m={l:56,r:12,t:24,b:44},pw=W-m.l-m.r,ph=H-m.t-m.b,max=1000000,ns="http://www.w3.org/2000/svg";
+const svg=document.getElementById('c'),y=v=>m.t+ph-v/max*ph,step=pw/D.length,bw=Math.min(28,step*0.6);
+const el=(n,a,p=svg)=>{const e=document.createElementNS(ns,n);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+const yen=v=>v.toLocaleString('ja-JP')+'円',man=v=>Math.round(v/10000)+'万';
+const g=el('g',{class:'grid'}),ax=el('g',{class:'axis'});
+for(let v=0;v<=max;v+=200000){el('line',{x1:m.l,x2:W-m.r,y1:y(v),y2:y(v)},g);el('text',{x:m.l-8,y:y(v)+4,'text-anchor':'end'},ax).textContent=v?man(v):'0'}
+const bar=(x,y0,y1,fill,round)=>{const h=y0-y1;if(h<=0)return;const r=round?Math.min(4,h):0;
+ el('path',{d:`M${x},${y0}V${y1+r}${r?`Q${x},${y1} ${x+r},${y1}H${x+bw-r}Q${x+bw},${y1} ${x+bw},${y1+r}`:`H${x+bw}`}V${y0}Z`,fill})};
+const tip=document.getElementById('tip'),tb=document.querySelector('#t tbody');
+D.forEach(([mo,r,e],i)=>{const x=m.l+i*step+(step-bw)/2,tot=r+e,partial=mo==='2026-12';
+ const yr=y(r);bar(x,y(0),yr,'var(--s1)',e===0);if(e>0)bar(x,yr-2,y(tot)-2,'var(--s2)',true);
+ const [yy,mm]=mo.split('-');const t=el('text',{x:x+bw/2,y:H-m.b+16,'text-anchor':'middle'},ax);t.textContent=(+mm)+'月'+(partial?'*':'');
+ if(mm==='01'||i===0)el('text',{x:x+bw/2,y:H-m.b+32,'text-anchor':'middle'},ax).textContent=yy+'年';
+ if(['2025-09','2026-03','2026-06','2026-08'].includes(mo))el('text',{class:'lbl',x:x+bw/2,y:y(tot)-8,'text-anchor':'middle'},svg).textContent=man(tot);
+ const h=el('rect',{class:'hit',x:m.l+i*step,y:m.t,width:step,height:ph});
+ h.addEventListener('mousemove',ev=>{tip.style.display='block';tip.innerHTML=`<b>${yy}年${+mm}月${partial?'（5日まで）':''}</b><br><i class="sw" style="background:var(--s1)"></i> レンタル ${yen(r)}<br><i class="sw" style="background:var(--s2)"></i> 撮影会 ${yen(e)}<br>合計 ${yen(tot)}`;
+  const tx=Math.min(ev.clientX+14,innerWidth-200);tip.style.left=tx+'px';tip.style.top=(ev.clientY-20)+'px'});
+ h.addEventListener('mouseleave',()=>tip.style.display='none');
+ tb.insertAdjacentHTML('beforeend',`<tr><td>${mo}${partial?'*':''}</td><td>${yen(r)}</td><td>${yen(e)}</td><td>${yen(tot)}</td></tr>`)});
+el('line',{x1:m.l,x2:W-m.r,y1:y(0),y2:y(0),stroke:'var(--text-secondary)'});
+</script></body></html>
