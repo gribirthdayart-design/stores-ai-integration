@@ -1,6 +1,5 @@
 // pages/index.js
 import { useState } from 'react';
-import styles from '../styles/Home.module.css';
 
 export default function Home() {
   const [vercelUrl, setVercelUrl] = useState('https://your-vercel-url.vercel.app');
