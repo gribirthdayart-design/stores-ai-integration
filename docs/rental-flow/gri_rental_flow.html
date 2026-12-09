@@ -47,7 +47,7 @@ img{display:block}
 .logo small{display:block;font-weight:300;font-size:9px;letter-spacing:.4em;color:var(--text)}
 
 /* hero */
-.hero{display:grid;grid-template-columns:1fr 1fr;min-height:520px}
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:min(680px,85vh)}
 .hero-text{background:var(--peach);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:18px;
   padding-block:56px;padding-left:var(--gut-l);padding-right:var(--gut-r)}
 .stamp{width:96px;height:96px}
@@ -57,7 +57,7 @@ img{display:block}
 .hero h1{font-size:34px;letter-spacing:.12em}
 .hero-text p{color:var(--ink);max-width:22em;font-size:13.5px}
 .hero-photo{position:relative;min-height:320px;background:var(--paper)}
-.hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:53% 55%}
+.hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
 
 /* promise */
 .promise{padding-block:88px 72px;display:flex;flex-direction:column;gap:44px}
@@ -122,11 +122,9 @@ img{display:block}
 .band{background:var(--peach)}
 .band-in{display:grid;grid-template-columns:6fr 5fr;gap:48px;align-items:center;padding-block:40px 64px}
 .band .body{padding:0}
-.arch-wrap{position:relative;padding-bottom:40px}
-.arch{aspect-ratio:3/4;border-radius:999px 999px 0 0;overflow:hidden;width:78%;margin-left:auto;background:var(--paper)}
+.arch-wrap{position:relative;padding-bottom:40px;align-self:center}
+.arch{aspect-ratio:3/4;border-radius:999px 999px 0 0;overflow:hidden;width:78%;margin-inline:auto;background:var(--paper)}
 .arch img{width:100%;height:100%;object-fit:cover;object-position:20% 85%}
-.mini{position:absolute;left:0;bottom:0;width:44%;aspect-ratio:1;border:6px solid var(--paper);overflow:hidden;background:var(--paper);box-shadow:0 10px 24px rgba(111,90,77,.15)}
-.mini img{width:100%;height:100%;object-fit:cover;object-position:50% 88%}
 
 /* box size + faq */
 .plain{padding-block:72px;display:flex;flex-direction:column;gap:32px}
@@ -208,7 +206,7 @@ footer a{font-family:var(--f-en);font-size:10px;letter-spacing:.24em;color:var(-
     <h1>レンタルの流れ</h1>
     <p>ご予約から返送まで、4つのステップです。</p>
   </div>
-  <div class="hero-photo"><picture style="display:contents"><source media="(max-width:720px)" srcset="img/hero_sp.jpg"><img src="img/hero.jpg" alt="白い壁の「Happy Birthday」サインと、色ガラスの花びんの花、白いケーキで飾ったテーブル"></picture></div>
+  <div class="hero-photo"><img src="img/hero_blue.jpg" alt="水色のシフォンとピンク・ブルーの花、Happy Birthdayサイン、キャンドルと白いケーキで飾ったテーブル"></div>
 </section>
 
 <section class="in promise" aria-labelledby="promise-h">
@@ -327,7 +325,6 @@ footer a{font-family:var(--f-en);font-size:10px;letter-spacing:.24em;color:var(-
       </div>
       <div class="arch-wrap">
         <div class="arch"><img src="img/enjoy.jpg" alt="水色の布とHappy Birthdayサイン、ピンクとブルーの花に囲まれて、ケーキの前で笑う女の子" style="object-position:50% 62%"></div>
-        <div class="mini"><img src="img/cake.jpg" alt="ピンクと水色の花とキャンドルに囲まれた白いケーキ" style="object-position:48% 50%"></div>
       </div>
     </div>
   </div>
