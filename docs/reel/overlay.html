@@ -5,7 +5,7 @@
 /* 1080x1920 のリール用テロップ。window.setTime(t) で t 秒時点の状態を描く（CSSアニメは使わない） */
 :root{--ink:#6f5a4d;--head:#8a6f60;--coral:#c0705d;--paper:#fffdfb;
   --peach:#f8d2b4;--mint:#d3e6d8;--butter:#f9efbd;--blush:#f9e1d9}
-html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transparent}
+html,body{word-break:auto-phrase;margin:0;width:1080px;height:1920px;overflow:hidden;background:transparent}
 .scene{position:absolute;inset:0;display:none}
 .scene.on{display:block}
 .solid{display:none;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:34px;padding:0 110px 160px}
