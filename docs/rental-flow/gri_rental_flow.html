@@ -113,6 +113,10 @@ img{display:block}
 .notice h3{font-size:15.5px;color:var(--coral)}
 .notice p{font-size:13px;color:var(--ink)}
 .notice .fine{margin-top:4px}
+.carriers{gap:8px !important;margin-top:4px}
+.carrier{display:flex;flex-direction:column;gap:2px;background:var(--paper);border-radius:12px;padding:12px 14px}
+.cname{font-family:var(--f-jp-head);font-weight:700;color:var(--coral);font-size:13.5px;line-height:1.5}
+.ctime{font-size:12.5px;color:var(--ink);line-height:1.7}
 /* step 03 wave band */
 .wave{display:block;width:100%;height:56px}
 .band{background:var(--peach)}
@@ -211,7 +215,7 @@ footer a{font-family:var(--f-en);font-size:10px;letter-spacing:.24em;color:var(-
   <div class="label"><span class="en">What we promise</span><h2 id="promise-h" style="font-size:17px">はじめから決まっていること</h2></div>
   <div class="promise-grid">
     <div><span class="num">01.</span><h3>破損してもご負担0円</h3><p>規約の範囲内のご使用なら、後日の請求はありません。保証はレンタル料金に含まれています。</p></div>
-    <div><span class="num">02.</span><h3>返送は集荷でも持ち込みでもOK</h3><p>ヤマト運輸は最大19時まで、ゆうパックはお近くの郵便局の当日発送の時間内にご返送ください。</p></div>
+    <div><span class="num">02.</span><h3>返送は集荷でも持ち込みでもOK</h3><p>ヤマト運輸は持ち込みで最大19時まで、郵便局のゆうパックは当日発送の締め切り時間までにご返送ください。</p></div>
     <div><span class="num">03.</span><h3>次回1,000円OFF</h3><p>返送をLINEで報告すると、次のご注文で使えるクーポンをその場でお送りします。</p></div>
   </div>
 </section>
@@ -286,7 +290,7 @@ footer a{font-family:var(--f-en);font-size:10px;letter-spacing:.24em;color:var(-
         <rect x="128" y="68" width="32" height="26" rx="2" fill="#d9a979"/><rect x="128" y="77" width="32" height="5" fill="#c8955f"/><rect x="134" y="84" width="12" height="7" fill="#fffdfb"/>
         <circle cx="128" cy="82" r="4.5" fill="#f3d3bf"/><circle cx="160" cy="82" r="4.5" fill="#f3d3bf"/>
       </svg>
-      <span class="en">Day 3</span><h3>返却日</h3><p>箱に戻して返送。ヤマト運輸は最大19時まで、ゆうパックはお近くの郵便局の当日発送の時間内にご返送ください。</p></li>
+      <span class="en">Day 3</span><h3>返却日</h3><p>箱に戻して返送。ヤマト運輸は持ち込みで最大19時まで、郵便局のゆうパックは当日発送の締め切り時間までにご返送ください。</p></li>
   </ol>
   <aside class="notice" aria-labelledby="notice-h">
     <h3 id="notice-h">日程を動かせない、大切なご予定がある方へ</h3>
@@ -340,7 +344,12 @@ footer a{font-family:var(--f-en);font-size:10px;letter-spacing:.24em;color:var(-
       <ol class="subs">
         <li><span class="n">1.</span><h3>届いた箱に戻す</h3><p>説明書ファイルの「梱包の手順」のとおりに。届いたときと同じくらいが目安です。</p></li>
         <li><span class="n">2.</span><h3>同梱の送り状を貼る</h3><p>返送用の送り状が箱に入っています。返送料はお客さまのご負担です。</p></li>
-        <li><span class="n">3.</span><h3>返却日のうちに出す</h3><p>返却日のうちに発送されるよう、<strong>当日発送の締め切り時間</strong>に気をつけてご返却ください。</p><p>ヤマト運輸は<strong>最大19時まで</strong>にご返送ください。ゆうパックをご利用の場合は、お近くの郵便局の当日発送の時間内にご返送ください。集荷・持ち込みどちらでもOKです。</p>
+        <li><span class="n">3.</span><h3>返却日のうちに出す</h3><p>返却日のうちに発送されるよう、<strong>当日発送の締め切り時間</strong>に気をつけてご返却ください。</p>
+          <div class="sub-extra carriers" role="list">
+            <div class="carrier" role="listitem"><span class="cname">ヤマト運輸</span><span class="ctime">営業所への持ち込みで、<strong style="white-space:nowrap">最大19時まで</strong></span></div>
+            <div class="carrier" role="listitem"><span class="cname">郵便局のゆうパック</span><span class="ctime">お近くの郵便局の<strong>当日発送の締め切り時間まで</strong></span></div>
+          </div>
+          <p>集荷・持ち込み、どちらでもOKです。</p>
           <div class="sub-extra"><p class="fine">※一部、営業時間が短い営業所や、お休みのある営業所があります。事前にご確認ください。</p></div></li>
         <li><span class="n">4.</span><h3>LINEで返送を報告する</h3><p>メニュー「返送の報告」から1分で完了。<strong>次回使える1,000円OFFクーポン</strong>をその場でお送りします。</p>
           <div class="sub-extra"><a class="pill" href="#">返送を報告する <span class="todo">URL</span></a></div></li>
