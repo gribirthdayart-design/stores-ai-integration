@@ -1,0 +1,3 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();
+for(const k of ['flow','open','photo','sets','shop']){const p=await b.newPage({viewport:{width:1080,height:1920}});await p.goto('file://'+process.cwd()+'/'+k+'.html');await p.waitForLoadState('networkidle');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(400);await p.screenshot({path:k+'.png'});}
+const p=await b.newPage({viewport:{width:1170,height:330}});await p.goto('file://'+process.cwd()+'/preview.html');await p.waitForTimeout(500);await p.screenshot({path:'preview.png'});await b.close();})();
