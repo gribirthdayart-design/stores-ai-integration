@@ -183,6 +183,9 @@ footer a{font-family:var(--f-en);font-size:10px;letter-spacing:.24em;color:var(-
   .toc-card p{display:none}
   .hero h1{font-size:28px}
 }
+.cancel{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:10px 0 0;padding:12px 16px;border-radius:14px;background:rgba(255,255,255,.6)}
+.cancel dt{font-weight:700;white-space:nowrap}
+.cancel dd{margin:0}
 </style>
 <script>document.documentElement.lang="ja"</script>
 
@@ -363,7 +366,12 @@ footer a{font-family:var(--f-en);font-size:10px;letter-spacing:.24em;color:var(-
       <details><summary><span class="q">Q.</span><span>日程を変更したい</span></summary>
         <div class="a"><p><strong>発送前までなら、変更できます</strong>。LINEでご相談ください。空き状況を確認して、ご案内します。</p></div></details>
       <details><summary><span class="q">Q.</span><span>キャンセルしたい</span></summary>
-        <div class="a"><p><strong><span style="white-space:nowrap">1週間前まで</span>なら、キャンセルできます</strong>。LINEでご連絡ください。</p><p class="fine">※<span style="white-space:nowrap">1週間を</span>切ってからのキャンセルは、<span style="white-space:nowrap">商品代金の50%</span>をキャンセル料として頂戴しております。</p></div></details>
+        <div class="a"><p>LINEでご連絡ください。キャンセル料は、次のとおりです。</p>
+          <dl class="cancel">
+            <dt>1週間前まで</dt><dd><strong>無料</strong></dd>
+            <dt>1週間前〜発送前</dt><dd>商品代金の<strong>50%</strong></dd>
+            <dt>発送後</dt><dd>商品代金の<strong>100%</strong></dd>
+          </dl></div></details>
       <details><summary><span class="q">Q.</span><span>予定日の指定時間に荷物が届かない</span></summary>
         <div class="a"><p>発送完了メールの追跡番号で、配送状況をご確認ください。必要であれば、運送会社へ直接お電話などで、お届けの状況をご確認ください。</p></div></details>
       <details><summary><span class="q">Q.</span><span>使っている途中で壊れてしまった</span></summary>
