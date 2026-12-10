@@ -4,3 +4,4 @@ node_modules/
 .env
 docs/rental-flow/img/*.mp4
 docs/rental-flow/_site/
+docs/stores-banners/_out/
