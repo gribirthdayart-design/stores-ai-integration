@@ -41,13 +41,19 @@ th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-ali
 th{background:var(--soft);font-weight:700;white-space:nowrap}
 td strong{color:var(--accent)}
 .note{font-size:14px;color:var(--sub);margin-top:6px}
-.faq dt{font-weight:700;margin-top:16px}
-.faq dt::before{content:"Q. ";color:var(--accent)}
-.faq dd{margin:4px 0 0;padding-left:1.6em}
 .contact{margin-top:44px;padding:18px;background:var(--soft);border-radius:6px}
 .contact ul{padding-left:1.2em}
 footer{margin-top:48px;border-top:1px solid var(--line);padding-block:20px 36px;color:var(--sub);font-size:13px}
 @media (max-width:600px){h1{font-size:24px}th,td{padding:8px}table{font-size:14px}}
+.key{margin-top:24px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.key p.kt{background:var(--soft);font-weight:700;padding:10px 16px;font-size:15px}
+.key dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr)}
+.key dt,.key dd{margin:0;padding:12px 16px;border-top:1px solid var(--line)}
+.key dt{font-weight:700;white-space:nowrap;color:var(--sub);font-size:14px}
+.key dd strong{color:var(--accent);font-size:1.08em}
+.items>li span,.items>li div{line-height:1.8}
+.more{margin-top:36px;font-size:15px}
+@media (max-width:600px){.key dl{grid-template-columns:minmax(0,1fr)}.key dt{padding:12px 16px 0;border-top:1px solid var(--line)}.key dd{border-top:0;padding:0 16px 12px}}
 </style>
 
 <header><div class="wrap"><a class="shop" href="https://gri-birthdayart.com" target="_blank" rel="noopener">gri birthdayart</a><small>バースデー装飾レンタル</small></div></header>
@@ -56,110 +62,96 @@ footer{margin-top:48px;border-top:1px solid var(--line);padding-block:20px 36px;
   <div class="title">
     <h1>ご利用規約</h1>
     <p class="meta">最終更新日：2026年12月10日</p>
-    <p class="lead">当店のレンタルグッズは、ご返送が必要です。<strong>ご購入をもって、本規約に同意いただいたものとします。</strong>ご購入前に必ずお読みください。</p>
+    <p class="lead"><strong>ご購入をもって、この規約に同意いただいたものとします。</strong></p>
   </div>
 
+  <section class="key" aria-label="大事なポイント">
+    <p class="kt">まずは、ここだけご確認ください</p>
+    <dl>
+      <dt>返送日</dt><dd>到着日を1日目として、<strong>3日目</strong>にご返送</dd>
+      <dt>返送が遅れたら</dt><dd><strong>1日あたり5,000円</strong></dd>
+      <dt>破損したら</dt><dd><strong>2点まで0円</strong>。3点以上は再購入費</dd>
+      <dt>日程の変更</dt><dd><strong>発送前まで</strong>なら変更できます</dd>
+      <dt>キャンセル</dt><dd><strong>1週間前まで無料</strong>。以降は50%、発送後は100%</dd>
+    </dl>
+  </section>
+
   <nav class="toc" aria-label="目次">
-    <p>目次</p>
+    <p>くわしい規約</p>
     <ol>
-      <li><a href="#a1">返送について</a></li>
-      <li><a href="#a2">破損・ケガについて</a></li>
-      <li><a href="#a3">レンタルグッズの特性・取り扱い</a></li>
+      <li><a href="#a1">返送</a></li>
+      <li><a href="#a2">破損・ケガ</a></li>
+      <li><a href="#a3">グッズの状態</a></li>
       <li><a href="#a4">日程の変更・キャンセル</a></li>
-      <li><a href="#a5">発送について</a></li>
-      <li><a href="#a6">よくあるご質問</a></li>
+      <li><a href="#a5">発送</a></li>
     </ol>
   </nav>
 
   <section class="art" id="a1" aria-labelledby="h1a">
-    <h2 id="h1a">1. 返送について</h2>
+    <h2 id="h1a">1. 返送</h2>
     <ol class="items">
       <li><b>1-1</b><span>指定の返送日に、必ずご返送ください。</span></li>
-      <li><b>1-2</b><div>返送日にご返送いただけなかった場合は、次の追加料金を頂戴します。
-        <div class="tbl"><table>
-          <tr><th scope="row">返送日に遅れた場合</th><td>遅延金 <strong class="nw">1日あたり5,000円</strong></td></tr>
-        </table></div></div></li>
-      <li><b>1-3</b><span>お客さまのご都合で、ご指定の日時にお受け取りができなかった場合も、返送日は変わりません。必ずお受け取りください。</span></li>
-      <li><b>1-4</b><span>自然災害などでお届けが遅れた場合は、届いた日から3日間のご利用とするか、スケジュールを調整し直します。</span></li>
-      <li><b>1-5</b><span>レンタル中の日程の延長はできません。延長をご希望の場合は、ご購入時にオプションからお手続きください。</span></li>
+      <li><b>1-2</b><span>遅れた場合は、遅延金を<strong class="nw">1日あたり5,000円</strong>頂戴します。</span></li>
+      <li><b>1-3</b><span>ご都合で受け取れなかった場合も、返送日は変わりません。</span></li>
+      <li><b>1-4</b><span>自然災害などで届くのが遅れた場合は、届いた日から3日間のご利用か、日程を調整し直します。</span></li>
+      <li><b>1-5</b><span>レンタル中の延長はできません。延長はご購入時にオプションでお申し込みください。</span></li>
     </ol>
   </section>
 
   <section class="art" id="a2" aria-labelledby="h2a">
-    <h2 id="h2a">2. 破損・ケガについて</h2>
-    <h3>破損</h3>
+    <h2 id="h2a">2. 破損・ケガ</h2>
     <ol class="items">
-      <li><b>2-1</b><span>輸送中の事故で、花瓶が割れていた・破損があった場合は、必ずご連絡ください。同梱の予備の花瓶や造花をお使いください。</span></li>
-      <li><b>2-2</b><span>準備や撮影中に花瓶やグッズが壊れてしまった場合は、速やかにご連絡ください。</span></li>
-      <li><b>2-3</b><div>破損の保証代金はレンタル料に含まれています。ただし、次の場合は商品の再購入費を頂戴します。
+      <li><b>2-1</b><span>届いた時点で割れていた・壊れていた場合は、ご連絡ください。同梱の予備をお使いください。</span></li>
+      <li><b>2-2</b><span>使っている途中で壊れた場合も、すぐにご連絡ください。</span></li>
+      <li><b>2-3</b><div>破損の保証代はレンタル料に含まれています。
         <div class="tbl"><table>
-          <tr><th scope="row">2点までの破損</th><td>ご負担 <strong class="nw">0円</strong></td></tr>
-          <tr><th scope="row">3点以上の破損</th><td>商品の再購入費を頂戴します</td></tr>
-          <tr><th scope="row">故意の破損・紛失・盗難</th><td><strong>1点目から</strong>商品の再購入費を頂戴します</td></tr>
+          <tr><th scope="row">2点まで</th><td><strong>0円</strong></td></tr>
+          <tr><th scope="row">3点以上</th><td>商品の再購入費</td></tr>
+          <tr><th scope="row">故意・紛失・盗難</th><td><strong>1点目から</strong>再購入費</td></tr>
         </table></div>
-        <p class="note">※故意かどうかは当店で判断します。置き配などによる盗難も含みます。<br>※花材の花びらが抜け落ちた、レターバナーにひびが入った、は破損に含みません。</p></div></li>
-    </ol>
-    <h3>ケガ</h3>
-    <ol class="items">
-      <li><b>2-4</b><span>レンタルグッズには、お子さまが触れるとケガの危険がある物も含まれます。必ず保護者の方が見ている場所でお使いください。</span></li>
-      <li><b>2-5</b><span>レンタルグッズによるケガなどについて、当店は責任を負いかねます。</span></li>
+        <p class="note">※花びらが抜けた、レターバナーのひびは、破損に含みません。<br>※故意かどうかは当店で判断します。置き配などでの盗難も含みます。</p></div></li>
+      <li><b>2-4</b><span>ケガの危険がある物も含まれます。<strong>保護者の方の目の届く場所で</strong>お使いください。ケガについて、当店は責任を負いかねます。</span></li>
     </ol>
   </section>
 
   <section class="art" id="a3" aria-labelledby="h3a">
-    <h2 id="h3a">3. レンタルグッズの特性・取り扱い</h2>
+    <h2 id="h3a">3. グッズの状態</h2>
     <ol class="items">
-      <li><b>3-1</b><span>レンタルの特性上、グッズのほとんどは新品ではありません。撮影に支障のない小さな傷などは、ご了承ください。</span></li>
-      <li><b>3-2</b><span>布類はすべて畳んでお届けします。畳みじわは、ご了承ください。</span></li>
-      <li><b>3-3</b><span>厳重に梱包して発送していますが、花瓶などは輸送中に破損することがあります。そのため、各セットの雰囲気に合う予備を同梱しています。</span></li>
-      <li><b>3-4</b><span>予備をお使いいただく場合は、見本どおりの装飾にならないことがあります。ご了承いただける方のみご購入ください。</span></li>
+      <li><b>3-1</b><span>ほとんどが新品ではありません。撮影に支障のない小さな傷は、ご了承ください。</span></li>
+      <li><b>3-2</b><span>布類は畳んでお届けします。畳みじわは、ご了承ください。</span></li>
+      <li><b>3-3</b><span>花瓶などは輸送中に割れることがあるため、予備を同梱しています。予備を使うと、見本どおりにならない場合があります。</span></li>
     </ol>
   </section>
 
   <section class="art" id="a4" aria-labelledby="h4a">
     <h2 id="h4a">4. 日程の変更・キャンセル</h2>
-    <h3>日程の変更</h3>
     <ol class="items">
-      <li><b>4-1</b><span>商品の発送前まで、変更できます。予約枠が空いている日へのご変更をお願いします。できるだけ早くお知らせください。</span></li>
-      <li><b>4-2</b><span>ご変更は、1回のご予約につき1回までです。</span></li>
-      <li><b>4-3</b><span>発送後は、いかなる場合もご返金できません。</span></li>
-    </ol>
-    <h3>キャンセル</h3>
-    <ol class="items">
-      <li><b>4-4</b><div>キャンセル料は次のとおりです。
+      <li><b>4-1</b><span>日程の変更は、<strong>発送前まで</strong>できます。空いている日にご変更ください。</span></li>
+      <li><b>4-2</b><div>キャンセル料は次のとおりです。
         <div class="tbl"><table>
           <tr><th scope="row">1週間前まで</th><td><strong>無料</strong></td></tr>
           <tr><th scope="row">1週間前〜発送前</th><td>商品代金の<strong>50%</strong></td></tr>
           <tr><th scope="row">発送後</th><td>商品代金の<strong>100%</strong></td></tr>
         </table></div></div></li>
-      <li><b>4-5</b><span>お支払いの方法や時期によって、ご返金の方法が異なります。当店から銀行振込でご返金する場合は、振込手数料を差し引いた金額をご返金します。</span></li>
+      <li><b>4-3</b><span>発送後のご返金はできません。</span></li>
+      <li><b>4-4</b><span>銀行振込でご返金する場合は、振込手数料を差し引きます。</span></li>
     </ol>
   </section>
 
   <section class="art" id="a5" aria-labelledby="h5a">
-    <h2 id="h5a">5. 発送について</h2>
+    <h2 id="h5a">5. 発送</h2>
     <ol class="items">
-      <li><b>5-1</b><span>お住まいの地域や予約状況により、ご予約日の<span class="nw">1日前〜6日前</span>に発送します。</span></li>
-      <li><b>5-2</b><span>当店からの発送日は、お選びいただけません。</span></li>
-      <li><b>5-3</b><span>到着日のご指定は不要です。到着まで数日かかる地域は把握していますので、ご安心ください。</span></li>
+      <li><b>5-1</b><span>受取日の<span class="nw">1日前〜1週間前</span>に発送します。発送日はお選びいただけません。</span></li>
+      <li><b>5-2</b><span>到着日のご指定は不要です。</span></li>
     </ol>
   </section>
 
-  <section class="art" id="a6" aria-labelledby="h6a">
-    <h2 id="h6a">6. よくあるご質問</h2>
-    <dl class="faq">
-      <dt>返送日を早めてもいいですか？</dt><dd>はい、大丈夫です。2日目に撮り終えて、すぐご返送される方も多くいらっしゃいます。</dd>
-      <dt>返送日は3日目で合っていますか？</dt><dd>到着日を1日目として、3日目にご返送ください。</dd>
-      <dt>何時までに返送すればいいですか？</dt><dd>3日目の当日発送になる時間帯にご返送ください。いちばん遅くまで出せるのは、ヤマト運輸の営業所への持ち込みで、<span class="nw">19時まで</span>にお手続きを済ませてください。</dd>
-      <dt>平日もレンタルできますか？</dt><dd>はい。予約枠が空いていれば、レンタルできます。LINEで、ご希望の日程・セット名・お届け先の郵便番号をお知らせください。</dd>
-    </dl>
-  </section>
+  <p class="more">よくあるご質問は、<a href="https://gri-birthdayart-rental-flow.netlify.app/#faq" target="_blank" rel="noopener">レンタルの流れのページ</a>にまとめています。</p>
 
   <div class="contact">
-    <p><strong>お問い合わせ・各種ご連絡</strong></p>
+    <p><strong>お問い合わせ</strong></p>
     <ul>
       <li>LINE公式アカウント：<a href="https://lin.ee/WkN3hY2" target="_blank" rel="noopener">https://lin.ee/WkN3hY2</a></li>
-      <li>ご予約から返送までの流れ：<a href="https://gri-birthdayart-rental-flow.netlify.app" target="_blank" rel="noopener">レンタルの流れ</a></li>
       <li>オンラインショップ：<a href="https://gri-birthdayart.com" target="_blank" rel="noopener">gri-birthdayart.com</a></li>
     </ul>
   </div>
