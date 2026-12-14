@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// 同じ週に同じナンバー（真鍮風／ウッドそれぞれ1〜9、各1個ずつ）が重なっていないかを調べる。
+// 同じ週に同じナンバーが重なっていないかを調べる。
+// 真鍮風／ウッドとも1〜3はたくさんあるので対象外。4〜9は各1個ずつなので、同じ週に2件入ると重なり。
 // 発送週は伝票転記と同じ考え方：レンタル開始日の2日前を含む週（月〜日）。
 //
 //   NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt NODE_NO_WARNINGS=1 \
@@ -16,6 +17,7 @@ const API = 'https://api.stores.dev/retail/202211/orders';
 const here = dirname(fileURLToPath(import.meta.url));
 const config = JSON.parse(readFileSync(join(here, 'set-options.json'), 'utf8'));
 const asJson = process.argv.includes('--json');
+const LIMITED_FROM = 4; // 4〜9は各1個ずつ
 
 const jstNow = new Date(Date.now() + 9 * 3600e3);
 const today = jstNow.toISOString().slice(0, 10);
@@ -129,11 +131,11 @@ for (const r of rows) {
   (groups[key] ||= []).push(r);
 }
 const conflicts = Object.entries(groups)
-  .filter(([k, list]) => list.length > 1 || (k.includes('不明') && false))
+  .filter(([k, list]) => list.length > 1 && +k.split('|')[2] >= LIMITED_FROM)
   .map(([k, list]) => { const [week, kind, digit] = k.split('|'); return { week, kind, digit: +digit, orders: list }; });
 // 種類が「不明」のものは、真鍮・ウッドどちらとも重なる可能性があるので別に挙げる
 const unknownKind = rows.filter((r) => r.kind === '不明' && r.week).filter((r) =>
-  rows.some((x) => x !== r && x.week === r.week && x.digit === r.digit));
+  rows.some((x) => x !== r && x.week === r.week && x.digit === r.digit) && r.digit >= LIMITED_FROM);
 
 rows.sort((a, b) => (a.start || '9').localeCompare(b.start || '9'));
 if (asJson) {
